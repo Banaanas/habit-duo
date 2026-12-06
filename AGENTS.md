@@ -62,7 +62,7 @@ trousseau macOS et un agent ne peut pas le lire (401 alors que la commande
 marche dans le Terminal de Cyril, vérifié le 15/08/2026). Le push git n'est pas
 concerné : remotes SSH.
 
-`pnpm-workspace.yaml` est un artefact local de pnpm 11 (`allowBuilds` pour esbuild/sharp/unrs-resolver). Il n'est volontairement pas versionné : la CI tourne en pnpm 10 avec `--frozen-lockfile` et passe sans lui.
+`pnpm-workspace.yaml` est versionné (commit `500dfcb`) : `allowBuilds` et exclusions `minimumReleaseAge`. pnpm y ajoute seul une exclusion pendant un install ; il se commite avec `package.json` et le lockfile (sinon le ncu automatique voit un dépôt sale et l'ignore, cas du 06/12/2026).
 
 **Piège binaire pnpm en session agent.** Le `node_modules` local est linké depuis le store pnpm 11 (`~/Library/pnpm/store/v11`), mais une session Claude Code résout `pnpm` vers celui de nvm (10.x) → `ERR_PNPM_UNEXPECTED_STORE`, aucune commande ne passe. Utiliser le binaire pnpm 11 explicite : `/opt/homebrew/bin/pnpm`. De plus le sandbox bloque l'écriture dans `~/Library/pnpm`, donc pnpm se rabat sur un store local au projet (même erreur) : lancer les `install`/`update` **hors sandbox** avec `--store-dir ~/Library/pnpm/store`. Vérifié le 30/08/2026.
 

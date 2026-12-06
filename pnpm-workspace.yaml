@@ -11,6 +11,6 @@ minimumReleaseAgeExclude:
   - "@supabase/supabase-js@2.110.9"
   - jsdom@30.0.0
   - happy-dom@20.12.0
-  - lucide-react@1.37.0 || 1.55.0 || 1.84.0
+  - lucide-react@1.37.0 || 1.55.0 || 1.84.0 || 1.88.0
   - tailwind-merge@3.7.0
   - "@types/node@26.6.3 || 26.6.5"
